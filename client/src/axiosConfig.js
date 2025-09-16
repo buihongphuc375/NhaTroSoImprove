@@ -1,19 +1,13 @@
 import axios from "axios";
 
 const instance = axios.create({
-  baseURL: process.env.REACT_APP_SERVER_URL,
+  baseURL: process.env.REACT_APP_SERVER_URL || "http://localhost:8888/api/v1",
 });
 instance.interceptors.request.use(
   function (config) {
-    // gắn token vào header
-    let token =
-      window.localStorage.getItem("persist:auth") &&
-      JSON.parse(window.localStorage.getItem("persist:auth"))?.token?.slice(
-        1,
-        -1
-      );
+    // Không cần gửi token nữa
     config.headers = {
-      authorization: token ? `Bearer ${token}` : null,
+      "Content-Type": "application/json",
     };
     return config;
   },

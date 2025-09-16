@@ -2,7 +2,7 @@ import React, { useEffect, useRef } from "react";
 import { useParams } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { getPostsDetail } from "store/actions";
-import { SliderCustom, Map, BoxInfor, RelatedPost } from "components";
+import { SliderCustom, BoxInfor, RelatedPost } from "components";
 import icons from "asset/icon";
 import { formatTimeV2 } from "utils/helper";
 
@@ -79,10 +79,6 @@ const DetailPost = ({ setQuickView }) => {
             <div className="flex flex-col flex-wrap gap-2">
               {renderDescription()}
             </div>
-          </div>
-          <div className="mt-5">
-            <h3 className="text-lg font-medium my-4">Bản đồ</h3>
-            <Map address={postDetail?.address} />
           </div>
         </div>
       </div>

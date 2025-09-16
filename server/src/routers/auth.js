@@ -1,8 +1,10 @@
-const router = require("express").Router();
-import * as authController from '../controllers/auth'
+import { Router } from "express";
+import * as authController from "../controllers/auth.js";
 
-router.post('/register', authController.register)
-router.post('/login', authController.login)
+const router = Router();
+
+router.post("/register", authController.register);
+router.post("/login", authController.login);
 router.post("/password/forgot", authController.forgotPassword);
 router.put("/password/reset", authController.resetPassword);
 

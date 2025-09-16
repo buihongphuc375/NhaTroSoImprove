@@ -1,6 +1,6 @@
-import * as authService from "../services/auth";
+import * as authService from "../services/auth.js"; // Thêm .js
 import crypto from "crypto";
-const sendMail = require("../utils/sendMail");
+import sendMail from "../utils/sendMail.js"; // Thêm .js và dùng import
 
 export const register = async (req, res) => {
   const { name, phone, password, email } = req.body;
@@ -10,7 +10,7 @@ export const register = async (req, res) => {
         err: 1,
         msg: "Missing inputs !",
       });
-    const response = await authService.registerService(req.body); 
+    const response = await authService.registerService(req.body);
     return res.status(200).json(response);
   } catch (error) {
     return res.status(500).json({
@@ -37,6 +37,7 @@ export const login = async (req, res) => {
     });
   }
 };
+
 export const forgotPassword = async (req, res) => {
   const { email } = req.body;
   try {
@@ -83,6 +84,7 @@ export const forgotPassword = async (req, res) => {
     });
   }
 };
+
 export const resetPassword = async (req, res) => {
   const { password, token } = req.body;
   try {

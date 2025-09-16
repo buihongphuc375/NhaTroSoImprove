@@ -1,10 +1,11 @@
-import db from "../models";
+import db from "../models/index.js";
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
 import { v4 } from "uuid";
 import crypto from "crypto";
-const { Op } = require("sequelize");
-require("dotenv").config();
+import { Op } from "sequelize";
+import dotenv from "dotenv";
+dotenv.config();
 
 const hashPassword = (password) =>
   bcrypt.hashSync(password, bcrypt.genSaltSync(12));
@@ -22,19 +23,12 @@ export const registerService = ({ phone, password, name, email }) =>
           id: v4(),
         },
       });
-      const token =
-        response[1] &&
-        jwt.sign(
-          { id: response[0].id, phone: response[0].phone },
-          process.env.TOKEN_SECRET_KEY,
-          { expiresIn: "2d" }
-        );
       resolve({
-        err: token ? 0 : 1,
-        msg: token
+        err: response[1] ? 0 : 1,
+        msg: response[1]
           ? "Đăng ký hoàn tất !"
           : "Số điện thoại hoặc Email này đã tồn tại!",
-        token: token || null,
+        data: response[1] ? response[0] : null,
       });
     } catch (error) {
       reject(error);
@@ -50,22 +44,31 @@ export const loginService = ({ phone, password }) =>
       });
       const isCorrectPassword =
         response && bcrypt.compareSync(password, response.password);
-      const token =
-        isCorrectPassword &&
-        jwt.sign(
-          { id: response.id, phone: response.phone },
+
+      if (isCorrectPassword) {
+        const token = jwt.sign(
+          { id: response.id, phone: response.phone, role: response.role },
           process.env.TOKEN_SECRET_KEY,
-          { expiresIn: "2d" }
+          { expiresIn: "7d" }
         );
-      resolve({
-        err: token ? 0 : 1,
-        msg: token
-          ? "Đăng nhập thành công !"
-          : response
-          ? "Mật khẩu không đúng !"
-          : "Số điện thoại không tồn tại!",
-        token: token || null,
-      });
+        resolve({
+          err: 0,
+          msg: "Đăng nhập thành công !",
+          data: {
+            ...response,
+            password: undefined, // Không trả về password
+            access_token: token,
+          },
+        });
+      } else {
+        resolve({
+          err: 1,
+          msg: response
+            ? "Mật khẩu không đúng !"
+            : "Số điện thoại không tồn tại!",
+          data: null,
+        });
+      }
     } catch (error) {
       reject(error);
     }

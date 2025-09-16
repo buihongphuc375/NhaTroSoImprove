@@ -1,10 +1,10 @@
-import authRouter from "./auth";
-import categoryRouter from "./category";
-import postRouter from "./post";
-import priceRouter from './price'
-import areaRouter from './area'
-import provinceRouter from './province'
-import userRouter from './user'
+import authRouter from "./auth.js";
+import categoryRouter from "./category.js"; // Thêm .js
+import postRouter from "./post.js"; // Thêm .js
+import priceRouter from "./price.js"; // Thêm .js
+import areaRouter from "./area.js"; // Thêm .js
+import provinceRouter from "./province.js"; // Thêm .js
+import userRouter from "./user.js"; // Thêm .js
 
 const initRoutes = (app) => {
   app.use("/api/v1/auth", authRouter);

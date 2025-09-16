@@ -1,6 +1,6 @@
-"use strict";
-const { Model } = require("sequelize");
-module.exports = (sequelize, DataTypes) => {
+import { Model } from "sequelize";
+
+export default (sequelize, DataTypes) => {
   class Post extends Model {
     static associate(models) {
       Post.belongsTo(models.Image, {
@@ -27,25 +27,73 @@ module.exports = (sequelize, DataTypes) => {
   }
   Post.init(
     {
-      title: DataTypes.STRING,
+      id: {
+        type: DataTypes.INTEGER,
+        primaryKey: true,
+        autoIncrement: true,
+      },
+      title: {
+        type: DataTypes.STRING,
+        allowNull: false,
+      },
       labelCode: DataTypes.STRING,
-      address: DataTypes.STRING,
-      attributesId: DataTypes.STRING,
-      categoryCode: DataTypes.STRING,
-      priceCode: DataTypes.STRING,
-      areaCode: DataTypes.STRING,
-      provinceCode: DataTypes.STRING,
-      description: DataTypes.TEXT,
-      userId: DataTypes.STRING,
-      overviewId: DataTypes.STRING,
-      imagesId: DataTypes.STRING,
-      priceNumber: DataTypes.FLOAT,
-      areaNumber: DataTypes.FLOAT,
-      status: DataTypes.ENUM("pending", "active"),
+      address: {
+        type: DataTypes.STRING,
+        allowNull: false,
+      },
+      attributesId: {
+        type: DataTypes.INTEGER,
+        allowNull: false,
+      },
+      categoryCode: {
+        type: DataTypes.STRING,
+        allowNull: false,
+      },
+      priceCode: {
+        type: DataTypes.STRING,
+        allowNull: false,
+      },
+      areaCode: {
+        type: DataTypes.STRING,
+        allowNull: false,
+      },
+      provinceCode: {
+        type: DataTypes.STRING,
+        allowNull: false,
+      },
+      description: {
+        type: DataTypes.TEXT,
+        allowNull: false,
+      },
+      userId: {
+        type: DataTypes.INTEGER,
+        allowNull: false,
+      },
+      overviewId: {
+        type: DataTypes.INTEGER,
+        allowNull: false,
+      },
+      imagesId: {
+        type: DataTypes.INTEGER,
+        allowNull: false,
+      },
+      priceNumber: {
+        type: DataTypes.DECIMAL(10, 2),
+        allowNull: false,
+      },
+      areaNumber: {
+        type: DataTypes.DECIMAL(10, 2),
+        allowNull: false,
+      },
+      status: {
+        type: DataTypes.ENUM("pending", "active"),
+        defaultValue: "pending",
+      },
     },
     {
       sequelize,
       modelName: "Post",
+      timestamps: true,
     }
   );
   return Post;

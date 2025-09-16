@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { Address, Overview, Loading, Button, Map } from "components";
+import { Address, Overview, Loading, Button } from "components";
 import icons from "asset/icon";
 import { apiUploadImages, apiCreatePost, apiUpdatePost } from "services";
 import { getCodesArea, getCodesPrice } from "utils/Common/getCodes";
@@ -221,9 +221,6 @@ const CreatePost = ({ isEdit }) => {
             bgColor="bg-secondary"
             textColor="text-white"
           />
-        </div>
-        <div className="w-[30%] flex-none pt-12">
-          <Map address={payload.address} />
         </div>
       </div>
     </div>

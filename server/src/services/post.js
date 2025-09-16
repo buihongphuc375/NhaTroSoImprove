@@ -1,7 +1,7 @@
-import db from "../models";
+import db from "../models/index.js";
 import { v4 } from "uuid";
-import generateCode from "../utils/generateCode";
-const { Op } = require("sequelize");
+import generateCode from "../utils/generateCode.js";
+import { Op } from "sequelize";
 
 export const getPostsByAdminService = (page, query) =>
   new Promise(async (resolve, reject) => {
@@ -11,8 +11,8 @@ export const getPostsByAdminService = (page, query) =>
         where: { ...query },
         raw: true,
         nest: true,
-        offset: offset * +process.env.lIMIT,
-        limit: +process.env.lIMIT,
+        offset: offset * (+process.env.LIMIT || 10),
+        limit: +process.env.LIMIT || 10,
         order: [["createdAt", "DESC"]],
         include: [
           { model: db.Image, as: "images" },
@@ -41,7 +41,7 @@ export const getPostByUserService = (page, id, query) =>
         raw: true,
         nest: true,
         offset: offset * +process.env.LIMIT,
-        limit: +process.env.LIMIT,
+        limit: +process.env.LIMIT || 10,
         order: [["createdAt", "DESC"]],
         include: [
           { model: db.Image, as: "images", attributes: ["image"] },
@@ -166,7 +166,7 @@ export const getNewPostService = () =>
         nest: true,
         offset: 0,
         order: [["createdAt", "DESC"]],
-        limit: +process.env.LIMIT,
+        limit: +process.env.LIMIT || 10,
         include: [
           { model: db.Image, as: "images", attributes: ["image"] },
           {

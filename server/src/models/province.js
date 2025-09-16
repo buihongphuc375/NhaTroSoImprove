@@ -1,6 +1,6 @@
-"use strict";
-const { Model } = require("sequelize");
-module.exports = (sequelize, DataTypes) => {
+import { Model } from "sequelize";
+
+export default (sequelize, DataTypes) => {
   class Province extends Model {
     /**
      * Helper method for defining associations.
@@ -13,12 +13,25 @@ module.exports = (sequelize, DataTypes) => {
   }
   Province.init(
     {
-      code: DataTypes.STRING,
-      value: DataTypes.STRING,
+      id: {
+        type: DataTypes.INTEGER,
+        primaryKey: true,
+        autoIncrement: true,
+      },
+      code: {
+        type: DataTypes.STRING,
+        allowNull: false,
+        unique: true,
+      },
+      value: {
+        type: DataTypes.STRING,
+        allowNull: false,
+      },
     },
     {
       sequelize,
       modelName: "Province",
+      timestamps: true,
     }
   );
   return Province;

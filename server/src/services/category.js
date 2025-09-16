@@ -1,5 +1,5 @@
-import db from "../models";
-const { Op } = require("sequelize");
+import db from "../models/index.js";
+import { Op } from "sequelize";
 
 export const getCategoriesService = () =>
   new Promise(async (resolve, reject) => {
@@ -25,8 +25,8 @@ export const getCategoriesByAdminService = (page, query) =>
         where: { ...query },
         raw: true,
         nest: true,
-        offset: offset * +process.env.lIMIT,
-        limit: +process.env.lIMIT,
+        offset: offset * (+process.env.LIMIT || 10),
+        limit: +process.env.LIMIT || 10,
         order: [["createdAt", "DESC"]],
       });
       resolve({
@@ -86,7 +86,7 @@ export const deleteCategoriesService = (CateId) =>
     }
   });
 
-export const updateCategoriesService = ({cateId, ...payload }) =>
+export const updateCategoriesService = ({ cateId, ...payload }) =>
   new Promise(async (resolve, reject) => {
     try {
       const response = await db.Category.update(

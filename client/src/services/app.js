@@ -42,7 +42,7 @@ export const apiGetPublicProvinces = () =>
     try {
       const response = await axiosDefault({
         method: "GET",
-        url: "https://vapi.vnappmob.com/api/province/",
+        url: "https://vapi.vnappmob.com/api/v2/province/",
       });
       resolve(response);
     } catch (error) {
@@ -54,7 +54,7 @@ export const apiGetPublicDistrict = (provinceId) =>
     try {
       const response = await axiosDefault({
         method: "GET",
-        url: `https://vapi.vnappmob.com/api/province/district/${provinceId}`,
+        url: `https://vapi.vnappmob.com/api/v2/province/district/${provinceId}`,
       });
       resolve(response);
     } catch (error) {
@@ -66,7 +66,7 @@ export const apiGetPublicWard = (districtId) =>
     try {
       const response = await axiosDefault({
         method: "GET",
-        url: `https://vapi.vnappmob.com/api/province/ward/${districtId}`,
+        url: `https://vapi.vnappmob.com/api/v2/province/ward/${districtId}`,
       });
       resolve(response);
     } catch (error) {

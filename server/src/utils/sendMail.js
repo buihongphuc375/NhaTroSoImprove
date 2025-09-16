@@ -1,4 +1,4 @@
-const nodemailer = require("nodemailer");
+import nodemailer from "nodemailer";
 
 const sendMail = async ({ email, html, subject }) => {
   const transporter = nodemailer.createTransport({
@@ -10,13 +10,15 @@ const sendMail = async ({ email, html, subject }) => {
       pass: process.env.EMAIL_APP_PASSWORD,
     },
   });
+
   const info = await transporter.sendMail({
-    from: '"Nhà Trọ Sạch Sẽ" <no-replay@cheemplus1@gmail.com>',
+    from: '"Nhà Trọ Sạch Sẽ" <no-replay@buihongphuc375@gmail.com>',
     to: email,
     subject: subject,
     html: html,
   });
+
   return info;
 };
 
-module.exports = sendMail;
+export default sendMail;

@@ -1,8 +1,6 @@
-'use strict';
-const {
-  Model
-} = require('sequelize');
-module.exports = (sequelize, DataTypes) => {
+import { Model } from "sequelize";
+
+export default (sequelize, DataTypes) => {
   class Overview extends Model {
     /**
      * Helper method for defining associations.
@@ -10,15 +8,33 @@ module.exports = (sequelize, DataTypes) => {
      * The `models/index` file will call this method automatically.
      */
     static associate(models) {
-      Overview.hasOne(models.Post, { foreignKey: 'overviewId', as: 'overviews' })
+      Overview.hasOne(models.Post, {
+        foreignKey: "overviewId",
+        as: "overviews",
+      });
     }
   }
-  Overview.init({
-    area: DataTypes.STRING,
-    type: DataTypes.STRING,
-  }, {
-    sequelize,
-    modelName: 'Overview',
-  });
+  Overview.init(
+    {
+      id: {
+        type: DataTypes.INTEGER,
+        primaryKey: true,
+        autoIncrement: true,
+      },
+      area: {
+        type: DataTypes.STRING,
+        allowNull: false,
+      },
+      type: {
+        type: DataTypes.STRING,
+        allowNull: false,
+      },
+    },
+    {
+      sequelize,
+      modelName: "Overview",
+      timestamps: true,
+    }
+  );
   return Overview;
 };

@@ -1,8 +1,6 @@
-'use strict';
-const {
-  Model
-} = require('sequelize');
-module.exports = (sequelize, DataTypes) => {
+import { Model } from "sequelize";
+
+export default (sequelize, DataTypes) => {
   class Image extends Model {
     /**
      * Helper method for defining associations.
@@ -10,14 +8,26 @@ module.exports = (sequelize, DataTypes) => {
      * The `models/index` file will call this method automatically.
      */
     static associate(models) {
-      Image.hasOne(models.Post, { foreignKey: 'imagesId', as: 'images' })
+      Image.hasOne(models.Post, { foreignKey: "imagesId", as: "images" });
     }
   }
-  Image.init({
-    image: DataTypes.TEXT,
-  }, {
-    sequelize,
-    modelName: 'Image',
-  });
+  Image.init(
+    {
+      id: {
+        type: DataTypes.INTEGER,
+        primaryKey: true,
+        autoIncrement: true,
+      },
+      image: {
+        type: DataTypes.TEXT,
+        allowNull: false,
+      },
+    },
+    {
+      sequelize,
+      modelName: "Image",
+      timestamps: true,
+    }
+  );
   return Image;
 };

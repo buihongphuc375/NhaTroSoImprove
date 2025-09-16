@@ -1,4 +1,4 @@
-import * as postService from "../services/post";
+import * as postService from "../services/post.js";
 
 export const getPostbyAdmin = async (req, res) => {
   const { page, ...query } = req.query;

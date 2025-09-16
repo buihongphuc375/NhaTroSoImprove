@@ -1,11 +1,12 @@
-const router = require("express").Router();
-import * as controllers from "../controllers/category";
-const { verifyTokens, isAdmin } = require("../middlewares/verifyToken");
+import { Router } from "express";
+import * as controllers from "../controllers/category.js"; // Thêm .js
+
+const router = Router();
 
 router.get("/all", controllers.getCategories);
-router.get("/admin", [verifyTokens, isAdmin], controllers.getCategoryByAdmin);
-router.put("/admin", [verifyTokens, isAdmin], controllers.updateCategory);
-router.post("/", [verifyTokens, isAdmin], controllers.createCategories);
-router.delete("/", [verifyTokens, isAdmin], controllers.deleteCategories);
+router.get("/admin", controllers.getCategoryByAdmin);
+router.put("/admin", controllers.updateCategory);
+router.post("/", controllers.createCategories);
+router.delete("/", controllers.deleteCategories);
 
 export default router;

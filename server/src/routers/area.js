@@ -1,6 +1,8 @@
-const router = require("express").Router();
-import * as controllers from '../controllers/area'
-// CRUD
-router.get('/all', controllers.getAreas)
+import { Router } from "express";
+import * as controllers from "../controllers/area.js";
 
-export default router
+const router = Router();
+
+router.get("/all", controllers.getAreas);
+
+export default router;

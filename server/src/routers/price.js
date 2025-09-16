@@ -1,7 +1,8 @@
-const router = require("express").Router();
-import * as controllers from '../controllers/price'
-// CRUD
+import { Router } from "express";
+import * as controllers from "../controllers/price.js";
 
-router.get('/all', controllers.getPrices)
+const router = Router();
 
-export default router
+router.get("/all", controllers.getPrices);
+
+export default router;

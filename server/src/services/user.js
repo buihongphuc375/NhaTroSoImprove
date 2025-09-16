@@ -1,4 +1,4 @@
-import db from "../models";
+import db from "../models/index.js";
 
 // GET CURRENT
 export const getOne = (id) =>
@@ -21,7 +21,7 @@ export const getOne = (id) =>
     }
   });
 
-export const getAllUser = (page, query) => 
+export const getAllUser = (page, query) =>
   new Promise(async (resolve, reject) => {
     try {
       let offset = !page || +page <= 1 ? 0 : +page - 1;
@@ -34,7 +34,7 @@ export const getAllUser = (page, query) =>
         limit: +process.env.lIMIT,
         attributes: { exclude: ["password"] },
         order: [["createdAt", "DESC"]],
-      })
+      });
       for (let user of users.rows) {
         const postCount = await db.Post.count({ where: { userId: user.id } });
         user.postCount = postCount;
@@ -47,13 +47,13 @@ export const getAllUser = (page, query) =>
     } catch (error) {
       reject(error);
     }
-  })
+  });
 
 export const updateInfor = (id, payload) =>
   new Promise(async (resolve, reject) => {
     try {
       const response = await db.User.update(payload, {
-        where: { id }
+        where: { id },
       });
       resolve({
         err: response[0] > 0 ? 0 : 1,

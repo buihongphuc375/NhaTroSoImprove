@@ -1,6 +1,8 @@
-const router = require("express").Router();
-import * as controllers from '../controllers/province'
-// CRUD
-router.get('/all', controllers.getProvinces)
+import { Router } from "express";
+import * as controllers from "../controllers/province.js";
 
-export default router
+const router = Router();
+
+router.get("/all", controllers.getProvinces);
+
+export default router;
